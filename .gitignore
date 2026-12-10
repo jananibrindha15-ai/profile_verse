@@ -1,40 +1,28 @@
 
-# Python cache files
 __pycache__/
 *.py[cod]
-*$py.class
 
-# Virtual environment
 .venv/
 venv/
 env/
 
-# Environment variables and secrets
 .env
 .env.*
 !.env.example
 
-# Flask instance files
 instance/
 
-# Testing and coverage
 .pytest_cache/
 .coverage
 htmlcov/
 
-# IDE settings
 .vscode/
 .idea/
 
-# Operating system files
 .DS_Store
 Thumbs.db
-desktop.ini
-
-# Log files
 *.log
 
-# Build files
 build/
 dist/
 *.egg-info/
