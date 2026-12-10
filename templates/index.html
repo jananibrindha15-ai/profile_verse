@@ -1,0 +1,274 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ProfileVerse | Digital Identity Studio</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body data-theme="violet">
+
+    <div class="page-wrapper">
+
+        <!-- Header -->
+        <header class="main-header">
+            <a href="#" class="brand">
+                <span class="brand-icon">✦</span>
+                <span>Profile<span class="brand-highlight">Verse</span></span>
+            </a>
+
+            <span class="header-tag">YOUR DIGITAL IDENTITY STUDIO</span>
+        </header>
+
+        <!-- Main Heading -->
+        <section class="hero">
+            <span class="hero-label">CREATE YOUR DIGITAL IDENTITY</span>
+            <h1>Your Identity.<br><span>Your Style.</span></h1>
+            <p>Build a profile card that represents who you are.</p>
+        </section>
+
+        <!-- Main Layout -->
+        <main class="main-layout">
+
+            <!-- Editor Section -->
+            <section class="editor-panel">
+
+                <div class="panel-heading">
+                    <div>
+                        <span class="section-label">PERSONALISE</span>
+                        <h2>Create Your Profile</h2>
+                    </div>
+                    <span class="step-number">01</span>
+                </div>
+
+                <!-- Profile Completion Indicator -->
+                <div class="completion-card">
+
+                    <div class="completion-header">
+                        <div>
+                            <span class="section-label">YOUR PROGRESS</span>
+                            <h3>Profile Completion</h3>
+                        </div>
+
+                        <span id="completionPercent" class="completion-percent">
+                            0%
+                        </span>
+                    </div>
+
+                    <div class="completion-track">
+                        <div id="completionBar"
+                             class="completion-fill"
+                             style="width: 0%;">
+                        </div>
+                    </div>
+
+                    <div class="completion-checklist">
+                        <span id="nameStatus" class="completion-pending">○ Name</span>
+                        <span id="bioStatus" class="completion-pending">○ Bio</span>
+                        <span id="photoStatus" class="completion-pending">○ Photo</span>
+                    </div>
+
+                    <p id="completionMessage" class="completion-message">
+                        Start filling your profile!
+                    </p>
+
+                </div>
+
+                <!-- Profile Form -->
+                <form id="profileForm">
+
+                    <div class="form-group">
+                        <label for="name">YOUR NAME</label>
+                        <input
+                            type="text"
+                            id="name"
+                            name="name"
+                            placeholder="Enter your full name"
+                            maxlength="60"
+                            required
+                        >
+                        <div class="input-footer">
+                            <span>Make it memorable.</span>
+                            <span id="nameCount">0/60</span>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="bio">A LITTLE ABOUT YOU</label>
+                        <textarea
+                            id="bio"
+                            name="bio"
+                            placeholder="Tell the world something about yourself..."
+                            maxlength="280"
+                            required
+                        ></textarea>
+                        <div class="input-footer">
+                            <span>Keep it personal.</span>
+                            <span id="bioCount">0/280</span>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="imageUrl">PROFILE PHOTO URL</label>
+                        <input
+                            type="url"
+                            id="imageUrl"
+                            name="imageUrl"
+                            placeholder="https://example.com/your-photo.jpg"
+                        >
+                        <div class="input-footer">
+                            <span>Paste a direct image URL.</span>
+                            <span>Optional</span>
+                        </div>
+                    </div>
+
+                    <!-- Theme Selection -->
+                    <div class="form-group theme-section">
+                        <label>CHOOSE YOUR THEME</label>
+
+                        <div class="theme-options">
+
+                            <button type="button"
+                                    class="theme-choice active"
+                                    data-theme="violet">
+                                <span class="theme-dot violet-dot"></span>
+                                Violet
+                            </button>
+
+                            <button type="button"
+                                    class="theme-choice"
+                                    data-theme="blue">
+                                <span class="theme-dot blue-dot"></span>
+                                Ocean
+                            </button>
+
+                            <button type="button"
+                                    class="theme-choice"
+                                    data-theme="rose">
+                                <span class="theme-dot rose-dot"></span>
+                                Rose
+                            </button>
+
+                        </div>
+                    </div>
+
+                    <!-- Messages -->
+                    <div id="errorBox" class="error-box"></div>
+                    <div id="successMessage" class="success-message"></div>
+
+                    <!-- Buttons -->
+                    <div class="form-buttons">
+
+                        <button type="submit" id="generateBtn" class="generate-btn">
+                            Generate Profile <span>↗</span>
+                        </button>
+
+                        <button type="button" id="resetBtn" class="reset-btn">
+                            Reset
+                        </button>
+
+                    </div>
+
+                </form>
+
+            </section>
+
+            <!-- Preview Section -->
+            <section class="preview-panel">
+
+                <div class="panel-heading">
+                    <div>
+                        <span class="section-label">LIVE PREVIEW</span>
+                        <h2>Your Profile Card</h2>
+                    </div>
+                    <span class="step-number">02</span>
+                </div>
+
+                <div class="preview-stage">
+
+                    <div class="profile-card" id="profileCard">
+
+                        <div class="card-top">
+                            <span class="card-brand">✦ PROFILEVERSE</span>
+                            <span class="card-status">
+                                <span></span> DIGITAL ID
+                            </span>
+                        </div>
+
+                        <div class="avatar-container">
+                            <img
+                                id="cardImage"
+                                src="https://api.dicebear.com/9.x/avataaars/svg?seed=Profile"
+                                alt="Profile Photo"
+                            >
+                        </div>
+
+                        <div class="card-information">
+                            <span class="card-welcome">HELLO, I'M</span>
+
+                            <h2 id="cardName">Your Name</h2>
+
+                            <p id="cardBio">
+                                Your bio will appear here...
+                            </p>
+                        </div>
+
+                        <div class="card-bottom">
+                            <span>YOUR IDENTITY. YOUR STYLE.</span>
+                            <span>✦</span>
+                        </div>
+
+                    </div>
+
+                    <p class="preview-note">
+                        Your profile card updates as you type.
+                    </p>
+
+                </div>
+
+            </section>
+
+        </main>
+
+        <!-- Footer -->
+        <footer class="main-footer">
+            <p>Made with <span>♥</span> using ProfileVerse</p>
+            <p>CREATE · EXPRESS · INSPIRE</p>
+        </footer>
+
+    </div>
+
+    <!-- Success Popup with Fireworks -->
+    <div id="successPopup" class="success-popup">
+
+        <div id="fireworksContainer" class="fireworks-container"></div>
+
+        <div class="success-content">
+
+            <div class="success-emoji">🎉</div>
+
+            <h2>Profile Created!</h2>
+
+            <p>Your digital identity is ready.</p>
+
+            <span class="success-badge">✓ SUCCESS</span>
+
+            <button id="closeSuccessPopup" type="button">
+                Awesome!
+            </button>
+
+        </div>
+
+    </div>
+
+    <script src="{{ url_for('static', filename='app.js') }}"></script>
+
+</body>
+</html>
